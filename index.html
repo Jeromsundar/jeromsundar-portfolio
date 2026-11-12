@@ -1,347 +1,1219 @@
-\documentclass[a4paper,11pt]{article}
-\usepackage{latexsym}
-\usepackage{xcolor}
-\usepackage{float}
-\usepackage{ragged2e}
-\usepackage[empty]{fullpage}
-\usepackage{wrapfig}
-\usepackage{lipsum}
-\usepackage{tabularx}
-\usepackage{titlesec}
-\usepackage{geometry}
-\usepackage{marvosym}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage{fontawesome5}
-\usepackage{multicol}
-\usepackage{graphicx}
-\usepackage{cfr-lm}
-\usepackage[T1]{fontenc}
-
-\setlength{\multicolsep}{0pt}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
-
-\usepackage[most]{tcolorbox}
-\tcbset{
-    frame code={},
-    center title,
-    left=0pt,
-    right=0pt,
-    top=0pt,
-    bottom=0pt,
-    colback=gray!20,
-    colframe=white,
-    width=\dimexpr\textwidth\relax,
-    enlarge left by=-2mm,
-    boxsep=4pt,
-    arc=0pt,
-    outer arc=0pt,
-}
-
-\urlstyle{same}
-\raggedright
-\setlength{\tabcolsep}{0in}
-
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
-
-%-------------------------
-% Custom commands
-
-\newcommand{\resumeItem}[2]{
-  \item{
-    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
-  }
-}
-
-\newcommand{\resumePOR}[3]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}}
-    \end{tabular*}
-    \vspace{-2mm}
-}
-
-\newcommand{\resumeSubheading}[4]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1} & \textit{\footnotesize{#4}} \\
-        \textit{\footnotesize{#3}} & \footnotesize{#2}\\
-    \end{tabular*}
-    \vspace{-2.4mm}
-}
-
-\newcommand{\resumeProject}[4]{
-\vspace{0.5mm}\item
-    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1} & \textit{\footnotesize{#3}} \\
-        \footnotesize{\textit{#2}} & \footnotesize{#4}
-    \end{tabular*}
-    \vspace{-2.4mm}
-}
-
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
-\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
-
-\newcommand{\resumeSubHeadingListStart}
-{\begin{itemize}[leftmargin=*,labelsep=0mm]}
-
-\newcommand{\resumeHeadingSkillStart}
-{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
-
-\newcommand{\resumeItemListStart}
-{\begin{justify}
-\begin{itemize}[
-    leftmargin=3ex,
-    rightmargin=2ex,
-    noitemsep,
-    labelsep=1.2mm,
-    itemsep=0mm
-]\small}
-
-\newcommand{\resumeSubHeadingListEnd}
-{\end{itemize}\vspace{2mm}}
-
-\newcommand{\resumeHeadingSkillEnd}
-{\end{itemize}\vspace{-2mm}}
-
-\newcommand{\resumeItemListEnd}
-{\end{itemize}\end{justify}\vspace{-2mm}}
-
-\newcommand{\cvsection}[1]{%
-\vspace{2mm}
-\begin{tcolorbox}
-    \textbf{\large #1}
-\end{tcolorbox}
-\vspace{-4mm}
-}
-
-\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
-\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
-\newcolumntype{C}{>{\centering\arraybackslash}X}%
-
-%-------------------------------------------
-%%%%%%  CV STARTS HERE  %%%%%%%%%%%
-
-\newcommand{\name}{Jeromsundar Y}
-\newcommand{\course}{Master of Computer Applications}
-\newcommand{\roll}{Flutter Developer}
-\newcommand{\phone}{7708298625}
-\newcommand{\emaila}{jeromsundar61@gmail.com}
-
-\begin{document}
-\fontfamily{cmr}\selectfont
-
-%----------HEADING-----------------
-
-{
-\begin{tabularx}{\linewidth}{L r} \\
-
-  \textbf{\Large \name}
-  & {\raisebox{0.0\height}{\footnotesize \faPhone}\ +91-\phone}\\
-
-  {\roll}
-  & \href{mailto:\emaila}
-    {\raisebox{0.0\height}{\footnotesize \faEnvelope}\ {\emaila}} \\
-
-  Master of Computer Applications
-  & \href{https://jeromsundar.github.io/jeromsundar-portfolio/}
-    {\raisebox{0.0\height}{\footnotesize \faGlobe}\ {jeromsundar.github.io/jeromsundar-portfolio}} \\
-
-  {}
-  & \href{https://github.com/jeromsundar}
-    {\raisebox{0.0\height}{\footnotesize \faGithub}\ {jeromsundar}}
-    \hspace{2mm}
-    \href{https://www.linkedin.com/in/jerom-sundar}
-    {\raisebox{0.0\height}{\footnotesize \faLinkedin}\ {jerom-sundar}}
-
-\end{tabularx}
-}
-
-%-----------PROFILE-----------
-\section{\textbf{Profile}}
-
-\justify
-Results-driven Flutter Developer with 1.5+ years of professional experience developing, maintaining, and deploying cross-platform mobile applications using Flutter and Dart. Contributed to 10+ Android and iOS applications across e-commerce, healthcare, enterprise management, field sales automation, CRM, and customer engagement domains. Strong experience in Bloc state management, RESTful API integration, Firebase, push notifications, and third-party SDKs including Razorpay, MoEngage, and AppsFlyer. Experienced in production mobile development involving GPS tracking, background location services, call activity tracking, application security, responsive UI, API networking, debugging, and performance optimization. Hands-on experience with Android and iOS build configuration, app signing, Google Play Console, and App Store Connect deployment.
-
-%-----------EDUCATION-----------
-\section{\textbf{Education}}
-
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {Master of Computer Applications}{CGPA: 7.24}
-    {St. Joseph's College of Arts and Science (Autonomous), Trichy}
-    {2023--25}
-\resumeSubHeadingListEnd
-
-\vspace{-5.5mm}
-
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {Bachelor of Mathematics}{CGPA: 7.5}
-    {St. Joseph's College of Arts and Science (Autonomous), Trichy}
-    {2020--23}
-\resumeSubHeadingListEnd
-
-\vspace{-5.5mm}
-
-\resumeSubHeadingListStart
-  \resumeSubheading
-    {Higher Secondary}{Percentage: 70\%}
-    {Government Higher Secondary School, Nerinjipettai, Erode}
-    {2018--20}
-\resumeSubHeadingListEnd
-
-%-----------EXPERIENCE-----------------
-\section{\textbf{Experience}}
-
-\resumeSubHeadingListStart
-
-  \resumeSubheading
-    {Flutter Developer}{}
-    {Mic and Mac Solutions Pvt Ltd}
-    {May 2025 -- Present}
-
-    \resumeItemListStart
-
-      \item {Develop and maintain cross-platform Flutter applications for Android and iOS across 10+ enterprise and commercial projects.}
-
-      \item {Handle production releases through Google Play Console and App Store Connect, including build configuration, certificate provisioning, app signing, and store compliance.}
-
-      \item {Build application state management using Bloc and integrate RESTful APIs for data communication between mobile applications and backend services.}
-
-      \item {Integrate third-party SDKs such as Razorpay, Firebase, MoEngage, and AppsFlyer for payments, push notifications, user engagement, analytics, and attribution tracking.}
-
-      \item {Develop real-time GPS tracking, background location services, check-in/check-out workflows, and call activity tracking for field and enterprise applications.}
-
-      \item {Improve application performance, API communication, UI rendering, and responsive layouts across different screen sizes and device configurations.}
-
-      \item {Work closely with UI/UX designers, backend developers, and QA engineers throughout development, testing, debugging, and production releases using Git.}
-
-    \resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-\vspace{0.5mm}
-
-\resumeSubHeadingListStart
-
-  \resumeSubheading
-    {Flutter Development Intern}{}
-    {Mic and Mac Solutions Pvt Ltd}
-    {Dec 2024 -- May 2025}
-
-    \resumeItemListStart
-
-      \item {Developed reusable Flutter UI components and integrated RESTful APIs across multiple client application modules.}
-
-      \item {Implemented application state management, responsive layouts, and mobile UI features while resolving development and integration issues.}
-
-      \item {Participated in debugging, API testing, pre-release testing, and production deployment activities in collaboration with the development team.}
-
-    \resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-\vspace{0.5mm}
-
-\resumeSubHeadingListStart
-
-  \resumeSubheading
-    {Web Development Technologies Intern}{}
-    {Qantler Technologies}
-    {May -- July 2024}
-
-    \resumeItemListStart
-
-      \item {Built local-storage-based web application modules using HTML5, CSS3, and JavaScript, gaining practical experience in front-end development and application structure.}
-
-    \resumeItemListEnd
-
-\resumeSubHeadingListEnd
-
-%-----------PROJECTS-----------------
-\section{\textbf{Projects}}
-
-\resumeProject
-  {Production Mobile Applications -- Play Store \& App Store}
-  {Production-grade Flutter applications developed and deployed for Android and iOS platforms.}
-  {}
-  {}
-
-\resumeItemListStart
-
-  \item {\textbf{Steamee:} Redesigned mobile UI/UX to improve customer experience; integrated Razorpay, MoEngage SDK, Firebase services, and engineered \href{https://steamee.onelink.me/4vKI/t74tv2n0}{\textbf{\underline{AppsFlyer OneLink Deep Linking}}} for dynamic campaign attribution and routing.}
-
-  \item {\href{https://apps.apple.com/in/app/steamee-partner/id6764336652}{\textbf{\underline{Steamee Partner (iOS)}}}: Collaborated on partner management interfaces and handled iOS build configuration, provisioning, signing, and App Store deployment.}
-
-  \item {\href{https://play.google.com/store/apps/details?id=com.pms.marketing}{\textbf{\underline{PMS Marketing (Android)}}} \& \href{https://apps.apple.com/in/app/taiyo-feed-force/id6783748946}{\textbf{\underline{Taiyo Feed Force (iOS)}}}: Developed field sales modules and supported production releases through Google Play Console and App Store Connect.}
-
-  \item {\href{https://apps.apple.com/in/app/steamee-operations/id6765648285}{\textbf{\underline{Steamee Operations (iOS)}}}: Collaborated on operational workflows and REST API integration; handled App Store app configuration, build signing, and deployment.}
-
-\resumeItemListEnd
-
-\resumeProject
-  {Enterprise, Healthcare \& Business Applications}
-  {Cross-platform business automation, sales, CRM, healthcare, and operational applications.}
-  {}
-  {}
-
-\resumeItemListStart
-
-  \item {\href{https://drive.google.com/file/d/1JZXxryZQ9IbPTMq744WaKNJsw4wZy41H/view?usp=drive_link}{\textbf{\underline{Adverise Caregiver Application}}}: Developed a secure patient-care platform featuring MPIN authentication, screenshot prevention for data privacy, KYC verification, shift/visit to-do checklists, medical report logging, compliance rules, and complaint/leave management.}
-
-  \item {\textbf{Agni Steel Manager App:} Engineered executive oversight features including real-time GPS tracking and performance reports for BDEs and SOs, manager site visit check-in/check-out, leave approval workflows, and joint-work request management.}
-
-  \item {\textbf{Agni Telecaller Application:} Built customer lead calling workflows with native dialer navigation, post-call duration capture, outcome logging forms, lead assignment to BDEs, call status history reports, and leave requests.}
-
-  \item {\href{https://play.google.com/store/apps/details?id=com.prominance.bdo}{\textbf{\underline{Prominance (CRM \& Lead Management)}}}: Implemented check-in/check-out workflows using background location services, real-time GPS tracking, and call activity tracking with Bloc architecture.}
-
-  \item {\textbf{Bespoke (E-Commerce):} Developed end-to-end shopping journeys including product listing, shopping cart, wishlist, checkout, chat functionality, and payment API integration.}
-
-  \item {\textbf{iForce \& }\href{https://play.google.com/store/apps/details?id=com.homeworks.bdo}{\textbf{\underline{HomeWorks}}}: Implemented field sales automation, customer visit reporting, location services, and internal management modules.}
-
-  \item {\href{https://play.google.com/store/apps/details?id=com.sakthi.steels}{\textbf{\underline{Sakthi Steels}}}, \textbf{SK Steels \& Uniframe:} Developed sales management, voucher entry, inventory management, quotation screens, and reusable Flutter UI components.}
-
-\resumeItemListEnd
-
-%-----------TECHNICAL SKILLS-----------------
-\section{\textbf{Technical Skills}}
-
-\begin{itemize}[leftmargin=0.05in, label={}]
-\small{
-
-    \item{\textbf{Mobile Development}{: Flutter, Dart, Android, iOS, Xcode, Android Studio}}
-
-    \item{\textbf{State Management}{: Bloc Architecture}}
-
-    \item{\textbf{API Integration}{: RESTful APIs, JSON Parsing, HTTP Networking}}
-
-    \item{\textbf{Firebase \& Notifications}{: Firebase, Firebase Cloud Messaging, Push Notifications}}
-
-    \item{\textbf{Third-Party SDKs}{: Razorpay, MoEngage, AppsFlyer}}
-
-    \item{\textbf{Mobile Features}{: Deep Linking, Background Services, Live GPS Tracking, Location Services, Call Activity Tracking, MPIN \& Screen Security, Responsive UI}}
-
-    \item{\textbf{Deployment}{: Google Play Console, App Store Connect, iOS Build Configuration, App Signing, Provisioning}}
-
-    \item{\textbf{Version Control \& Tools}{: Git, GitHub, Postman, VS Code}}
-
-    \item{\textbf{Databases}{: MySQL, MongoDB}}
-
-    \item{\textbf{Programming Concepts}{: Object-Oriented Programming, Data Structures, Algorithms, Problem Solving, Performance Optimization}}
-
-}
-\end{itemize}
-
-%-------------------------------------------
-\end{document}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeromsundar Y — Flutter Developer</title>
+  <meta name="description" content="Jeromsundar Y is a Flutter Developer building production-ready Android and iOS applications with Flutter, Dart, Bloc, REST APIs, Firebase, payments, GPS tracking, and modern mobile technologies." />
+  
+  <meta property="og:title" content="Jeromsundar Y — Flutter Developer" />
+  <meta property="og:description" content="Production-grade Flutter applications where thoughtful interfaces meet reliable engineering." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-base: #08080c;
+      --bg-surface: #101018;
+      --bg-glass: rgba(18, 18, 28, 0.65);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(99, 102, 241, 0.4);
+      --accent-primary: #6366f1;
+      --accent-secondary: #06b6d4;
+      --accent-gradient: linear-gradient(135deg, #6366f1, #06b6d4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(6, 182, 212, 0.06) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(8, 8, 12, 0.75);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .logo-dot {
+      color: var(--accent-secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Badges & Buttons */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      color: #4ade80;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.9); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-secondary);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.15;
+    }
+
+    .section-title i {
+      font-style: italic;
+      font-weight: 400;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 600px;
+      font-size: 1.05rem;
+      margin-bottom: 48px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 170px;
+      padding-bottom: 100px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 820px;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 20px 0 24px;
+    }
+
+    .hero-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 36px;
+      font-weight: 400;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 60px;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-focus);
+      transform: translateY(-4px);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Selected Work Cards (Grid) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-focus);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .project-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-secondary);
+      background: rgba(6, 182, 212, 0.1);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .project-platform {
+      font-size: 0.75rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .project-highlights {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .project-highlights li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .project-highlights li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .link-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #fff;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      max-width: 800px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-subtle);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -32px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 3px solid var(--accent-primary);
+    }
+
+    .timeline-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .timeline-card:hover {
+      border-color: var(--border-focus);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .timeline-role {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .timeline-company {
+      color: var(--accent-secondary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .timeline-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent-primary);
+    }
+
+    /* Tech Stack Categorized */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .stack-category {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .stack-cat-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .stack-pill:hover {
+      background: rgba(99, 102, 241, 0.15);
+      border-color: var(--border-focus);
+      color: var(--text-main);
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+    }
+
+    .edu-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .edu-degree {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .edu-inst {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 4px 0 12px;
+    }
+
+    .edu-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-secondary);
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(6, 182, 212, 0.05));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 64px 40px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .contact-sub {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 540px;
+      margin: 0 auto 36px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-links a {
+      color: var(--text-muted);
+    }
+
+    .social-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+      .hero-title { font-size: 2.8rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .section-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-container">
+      <a href="#top" class="logo">
+        JY<span class="logo-dot">.</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Available for work
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-tag">Portfolio · 2026</span>
+        <h1 class="hero-title">
+          Digital craft <span>with depth.</span>
+        </h1>
+        <p class="hero-sub">
+          I'm <strong>Jeromsundar Y</strong>, a Flutter Developer with 1.5+ years of experience building and deploying production cross-platform mobile apps across e-commerce, healthcare, CRM, enterprise management, and field sales workflows.
+        </p>
+        <div class="hero-ctas">
+          <a href="mailto:jeromsundar61@gmail.com" class="btn btn-primary">
+            <i data-lucide="mail"></i> Let's Talk
+          </a>
+          <a href="https://github.com/jeromsundar" target="_blank" class="btn btn-secondary">
+            <i data-lucide="github"></i> View GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number">1.5+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Mobile Applications</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">iOS & Android</span>
+          <span class="stat-label">Cross-Platform Builds</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">Production</span>
+          <span class="stat-label">Store Deployments</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="container">
+      <span class="section-tag">01 — Selected Work</span>
+      <h2 class="section-title">Things I've <i>made real.</i></h2>
+      <p class="section-desc">Production applications, enterprise mobile systems, and client solutions engineered with Flutter.</p>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Production / E-Commerce</span>
+              <span class="project-platform">Android + iOS</span>
+            </div>
+            <h3 class="project-title">Steamee</h3>
+            <p class="project-desc">Customer mobile experience with payments, dynamic attribution, and responsive checkout interfaces.</p>
+            <ul class="project-highlights">
+              <li>Integrated Razorpay payment gateway & Firebase services.</li>
+              <li>MoEngage SDK & AppsFlyer OneLink deep linking workflows.</li>
+              <li>Dynamic campaign routing and customer-centric UI revamps.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Dart</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Razorpay</span>
+              <span class="tech-tag">AppsFlyer</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://steamee.onelink.me/4vKI/t74tv2n0" target="_blank" class="link-btn">
+              Campaign Link <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Healthcare & Security</span>
+              <span class="project-platform">Android + iOS</span>
+            </div>
+            <h3 class="project-title">Adverise Caregiver App</h3>
+            <p class="project-desc">Secure patient-care platform designed for caregiver assignment, medical logging, and strict data privacy.</p>
+            <ul class="project-highlights">
+              <li>MPIN-based login and screenshot blocking for patient privacy.</li>
+              <li>KYC verification, compliance rules, and complaint/leave portals.</li>
+              <li>Visit to-do checklists and digital medical report recording.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">MPIN Security</span>
+              <span class="tech-tag">Screen Protection</span>
+              <span class="tech-tag">KYC</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://drive.google.com/file/d/1JZXxryZQ9IbPTMq744WaKNJsw4wZy41H/view?usp=drive_link" target="_blank" class="link-btn">
+              Download App <i data-lucide="download"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Enterprise Oversight</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Agni Steel Manager App</h3>
+            <p class="project-desc">Executive field management system providing real-time oversight of BDEs, SOs, and site operations.</p>
+            <ul class="project-highlights">
+              <li>Live GPS tracking and performance reports for BDEs and SOs.</li>
+              <li>Manager site visit check-in/check-out & joint-work approvals.</li>
+              <li>Built-in leave request approval and rejection workflows.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Live GPS</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn" style="opacity: 0.6; cursor: default;">Enterprise / Internal</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Tele-Sales & CRM</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Agni Telecaller App</h3>
+            <p class="project-desc">Lead engagement and call tracking tool built to streamline customer follow-ups and BDE assignments.</p>
+            <ul class="project-highlights">
+              <li>Native dialer navigation with automatic post-call duration capture.</li>
+              <li>Post-call outcome forms, status history reports, and leave apply.</li>
+              <li>Direct client lead assignment workflows to field BDEs.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Call Tracking</span>
+              <span class="tech-tag">Lead CRM</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn" style="opacity: 0.6; cursor: default;">Enterprise / Internal</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">CRM / Tracking</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Prominance</h3>
+            <p class="project-desc">CRM & lead management platform with background operations and live tracking features.</p>
+            <ul class="project-highlights">
+              <li>Real-time GPS tracking & check-in/check-out mechanisms.</li>
+              <li>Background location services & call activity tracking.</li>
+              <li>Engineered using scalable Bloc state management.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">GPS</span>
+              <span class="tech-tag">Background Tasks</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.prominance.bdo" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Partner Management</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Steamee Partner</h3>
+            <p class="project-desc">Partner operations and management application published to the Apple App Store.</p>
+            <ul class="project-highlights">
+              <li>iOS build configuration, provisioning profiles & signing.</li>
+              <li>App Store Connect release management & guidelines compliance.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">iOS</span>
+              <span class="tech-tag">Xcode</span>
+              <span class="tech-tag">App Store Connect</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/steamee-partner/id6764336652" target="_blank" class="link-btn">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">E-Commerce</span>
+              <span class="project-platform">Android + iOS</span>
+            </div>
+            <h3 class="project-title">Bespoke</h3>
+            <p class="project-desc">Complete mobile e-commerce platform covering the full customer buying cycle.</p>
+            <ul class="project-highlights">
+              <li>Product catalog, dynamic cart, wishlist & checkout flows.</li>
+              <li>Integrated real-time chat functionality & payment APIs.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">Payment Integration</span>
+              <span class="tech-tag">UI/UX</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn" style="opacity: 0.6; cursor: default;">Internal / Production</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Sales & Inventory</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Sakthi Steels & HomeWorks</h3>
+            <p class="project-desc">Field sales automation, voucher creation, inventory management, and quote tools.</p>
+            <ul class="project-highlights">
+              <li>Customer visit reporting & real-time inventory screens.</li>
+              <li>Engineered reusable Flutter UI components for enterprise teams.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Sales Automation</span>
+              <span class="tech-tag">Play Console</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.sakthi.steels" target="_blank" class="link-btn">
+              Sakthi Steels <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.homeworks.bdo" target="_blank" class="link-btn">
+              HomeWorks <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Distribution & Field Sales</span>
+              <span class="project-platform">Android + iOS</span>
+            </div>
+            <h3 class="project-title">Taiyo Feed Force & PMS</h3>
+            <p class="project-desc">Field distribution and sales modules built with responsive workflows and REST APIs.</p>
+            <ul class="project-highlights">
+              <li>Multi-tier distribution workflows and reporting modules.</li>
+              <li>Managed production deployments on both App Store and Play Store.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">iOS / Android</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/taiyo-feed-force/id6783748946" target="_blank" class="link-btn">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.pms.marketing" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <span class="section-tag">02 — The Path So Far</span>
+      <h2 class="section-title">Professional <i>experience.</i></h2>
+      <p class="section-desc">Practical history delivering enterprise mobile products.</p>
+
+      <div class="timeline">
+        
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div class="timeline-role">Flutter Developer</div>
+              <div class="timeline-date">May 2025 – Present</div>
+            </div>
+            <span class="timeline-company">Mic and Mac Solutions Pvt Ltd</span>
+            <ul class="timeline-list">
+              <li>Architecting and maintaining cross-platform Flutter applications for Android and iOS across 10+ enterprise and commercial projects.</li>
+              <li>Executing production releases via Google Play Console and App Store Connect with strict adherence to store compliance.</li>
+              <li>Managing iOS/Android build configurations, certificates, provisioning profiles, and code signing workflows.</li>
+              <li>Integrating Razorpay, Firebase Cloud Messaging, MoEngage SDK, and AppsFlyer OneLink deep linking.</li>
+              <li>Building live GPS tracking, background location sync, customer check-in/out workflows, and call tracking.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div class="timeline-role">Flutter Development Intern</div>
+              <div class="timeline-date">Dec 2024 – May 2025</div>
+            </div>
+            <span class="timeline-company">Mic and Mac Solutions Pvt Ltd</span>
+            <ul class="timeline-list">
+              <li>Constructed reusable Flutter UI components and integrated RESTful APIs across multiple client modules.</li>
+              <li>Implemented Bloc state management and responsive multi-device layouts.</li>
+              <li>Participated actively in API debugging, performance tuning, and pre-release QA testing.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div class="timeline-role">Web Development Intern</div>
+              <div class="timeline-date">May 2024 – July 2024</div>
+            </div>
+            <span class="timeline-company">Qantler Technologies</span>
+            <ul class="timeline-list">
+              <li>Built local-storage-based frontend modules utilizing modern HTML5, CSS3, and JavaScript.</li>
+              <li>Strengthened core foundation in responsive design and software architecture principles.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="container">
+      <span class="section-tag">03 — Technical Stack</span>
+      <h2 class="section-title">Tools & <i>capabilities.</i></h2>
+      <p class="section-desc">Technologies and frameworks applied across production environments.</p>
+
+      <div class="stack-grid">
+        <div class="stack-category">
+          <div class="stack-cat-title"><i data-lucide="smartphone"></i> Mobile Engineering</div>
+          <div class="stack-pills">
+            <span class="stack-pill">Flutter</span>
+            <span class="stack-pill">Dart</span>
+            <span class="stack-pill">Android</span>
+            <span class="stack-pill">iOS</span>
+            <span class="stack-pill">Xcode</span>
+            <span class="stack-pill">Android Studio</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title"><i data-lucide="layers"></i> Architecture & State</div>
+          <div class="stack-pills">
+            <span class="stack-pill">Bloc Pattern</span>
+            <span class="stack-pill">Clean Architecture</span>
+            <span class="stack-pill">OOP</span>
+            <span class="stack-pill">Data Structures & Algo</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title"><i data-lucide="server"></i> API & Backend</div>
+          <div class="stack-pills">
+            <span class="stack-pill">RESTful APIs</span>
+            <span class="stack-pill">JSON Parsing</span>
+            <span class="stack-pill">HTTP Networking</span>
+            <span class="stack-pill">Postman</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title"><i data-lucide="zap"></i> SDKs & Features</div>
+          <div class="stack-pills">
+            <span class="stack-pill">Razorpay</span>
+            <span class="stack-pill">MoEngage</span>
+            <span class="stack-pill">AppsFlyer</span>
+            <span class="stack-pill">Firebase Cloud Messaging</span>
+            <span class="stack-pill">GPS Tracking</span>
+            <span class="stack-pill">Background Services</span>
+            <span class="stack-pill">Call Tracking</span>
+            <span class="stack-pill">MPIN & Screen Security</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title"><i data-lucide="upload-cloud"></i> Release & Deployment</div>
+          <div class="stack-pills">
+            <span class="stack-pill">Google Play Console</span>
+            <span class="stack-pill">App Store Connect</span>
+            <span class="stack-pill">App Signing</span>
+            <span class="stack-pill">Provisioning</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title"><i data-lucide="database"></i> Databases & Tools</div>
+          <div class="stack-pills">
+            <span class="stack-pill">MySQL</span>
+            <span class="stack-pill">MongoDB</span>
+            <span class="stack-pill">Git</span>
+            <span class="stack-pill">GitHub</span>
+            <span class="stack-pill">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <span class="section-tag">04 — Education & Background</span>
+      <h2 class="section-title">Curious by <i>default.</i></h2>
+      <p class="section-desc" style="max-width: 750px;">
+        I bridge the space between intuitive interface design and reliable software engineering — turning business goals into stable mobile applications.
+      </p>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">Master of Computer Applications (MCA)</div>
+          <div class="edu-inst">St. Joseph’s College of Arts and Science (Autonomous), Trichy</div>
+          <div class="edu-meta">
+            <span>2023 – 2025</span>
+            <span>CGPA: 7.24</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Mathematics</div>
+          <div class="edu-inst">St. Joseph’s College of Arts and Science (Autonomous), Trichy</div>
+          <div class="edu-meta">
+            <span>2020 – 2023</span>
+            <span>CGPA: 7.50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <span class="section-tag">05 — Let's Connect</span>
+        <h2 class="contact-title">Have something <i>in mind?</i></h2>
+        <p class="contact-sub">
+          Whether you're building a new mobile app, upgrading existing infrastructure, or seeking a dedicated Flutter developer to bring an idea to market, let's talk.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:jeromsundar61@gmail.com" class="btn btn-primary">
+            <i data-lucide="mail"></i> jeromsundar61@gmail.com
+          </a>
+          <a href="tel:+917708298625" class="btn btn-secondary">
+            <i data-lucide="phone"></i> +91 7708298625
+          </a>
+          <a href="https://www.linkedin.com/in/jerom-sundar" target="_blank" class="btn btn-secondary">
+            <i data-lucide="linkedin"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <strong>Jeromsundar Y</strong> · Flutter Developer · Tamil Nadu, India
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/jeromsundar" target="_blank"><i data-lucide="github"></i></a>
+        <a href="https://www.linkedin.com/in/jerom-sundar" target="_blank"><i data-lucide="linkedin"></i></a>
+        <a href="mailto:jeromsundar61@gmail.com"><i data-lucide="mail"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
