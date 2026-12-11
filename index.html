@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeromsundar Y — Flutter Developer</title>
-  <meta name="description" content="Jeromsundar Y is a Flutter Developer building production-ready Android and iOS applications with Flutter, Dart, Bloc, REST APIs, Firebase, payments, GPS tracking, and modern mobile technologies." />
+  <title>Jeromsundar Y — Flutter & Mobile Developer</title>
+  <meta name="description" content="Jeromsundar Y is a Flutter Developer building production-ready Android and iOS applications with Flutter, Dart, Bloc, React Native, REST APIs, Firebase, payments, and GPS tracking." />
   
-  <meta property="og:title" content="Jeromsundar Y — Flutter Developer" />
-  <meta property="og:description" content="Production-grade Flutter applications where thoughtful interfaces meet reliable engineering." />
+  <meta property="og:title" content="Jeromsundar Y — Flutter & Mobile Developer" />
+  <meta property="og:description" content="Production-grade Flutter & mobile applications where thoughtful interfaces meet reliable engineering." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,7 +228,7 @@
       color: var(--text-muted);
       max-width: 600px;
       font-size: 1.05rem;
-      margin-bottom: 48px;
+      margin-bottom: 32px;
     }
 
     /* Hero Section */
@@ -309,6 +309,39 @@
       font-weight: 500;
     }
 
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-focus);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-gradient);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+    }
+
     /* Selected Work Cards (Grid) */
     .projects-grid {
       display: grid;
@@ -327,6 +360,10 @@
       position: relative;
       overflow: hidden;
       transition: var(--transition);
+    }
+
+    .project-card.hidden {
+      display: none;
     }
 
     .project-card:hover {
@@ -356,6 +393,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
+      gap: 8px;
     }
 
     .project-category {
@@ -373,6 +411,7 @@
       font-size: 0.75rem;
       color: var(--text-subtle);
       font-weight: 600;
+      text-align: right;
     }
 
     .project-title {
@@ -426,7 +465,8 @@
 
     .project-links {
       display: flex;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-top: auto;
     }
 
@@ -434,10 +474,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-main);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: var(--radius-full);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-subtle);
@@ -724,7 +764,7 @@
           Digital craft <span>with depth.</span>
         </h1>
         <p class="hero-sub">
-          I'm <strong>Jeromsundar Y</strong>, a Flutter Developer with 1.5+ years of experience building and deploying production cross-platform mobile apps across e-commerce, healthcare, CRM, enterprise management, and field sales workflows.
+          I'm <strong>Jeromsundar Y</strong>, a Flutter Developer with 1.5+ years of experience building, maintaining, and deploying 20+ production cross-platform mobile apps across e-commerce, healthcare, pharma, CRM, enterprise management, and field sales workflows.
         </p>
         <div class="hero-ctas">
           <a href="mailto:jeromsundar61@gmail.com" class="btn btn-primary">
@@ -742,7 +782,7 @@
           <span class="stat-label">Years Experience</span>
         </div>
         <div class="stat-card">
-          <span class="stat-number">10+</span>
+          <span class="stat-number">20+</span>
           <span class="stat-label">Mobile Applications</span>
         </div>
         <div class="stat-card">
@@ -751,7 +791,7 @@
         </div>
         <div class="stat-card">
           <span class="stat-number">Production</span>
-          <span class="stat-label">Store Deployments</span>
+          <span class="stat-label">Play & App Store Releases</span>
         </div>
       </div>
     </div>
@@ -761,17 +801,27 @@
     <div class="container">
       <span class="section-tag">01 — Selected Work</span>
       <h2 class="section-title">Things I've <i>made real.</i></h2>
-      <p class="section-desc">Production applications, enterprise mobile systems, and client solutions engineered with Flutter.</p>
+      <p class="section-desc">Complete portfolio of production applications, enterprise mobile systems, and iOS/Android deployments engineered with Flutter and React Native.</p>
+
+      <!-- Category Filter Controls -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects (23)</button>
+        <button class="filter-btn" data-filter="ecommerce">Consumer & E-Commerce</button>
+        <button class="filter-btn" data-filter="sales">Field Sales & CRM</button>
+        <button class="filter-btn" data-filter="healthcare">Healthcare & Pharma</button>
+        <button class="filter-btn" data-filter="ios">iOS & React Native</button>
+      </div>
 
       <div class="projects-grid">
 
-        <div class="project-card">
+        <!-- 1. Steamee User -->
+        <div class="project-card" data-category="ecommerce ios">
           <div>
             <div class="project-meta">
-              <span class="project-category">Production / E-Commerce</span>
+              <span class="project-category">Consumer / E-Commerce</span>
               <span class="project-platform">Android + iOS</span>
             </div>
-            <h3 class="project-title">Steamee</h3>
+            <h3 class="project-title">Steamee — User</h3>
             <p class="project-desc">Customer mobile experience with payments, dynamic attribution, and responsive checkout interfaces.</p>
             <ul class="project-highlights">
               <li>Integrated Razorpay payment gateway & Firebase services.</li>
@@ -780,26 +830,137 @@
             </ul>
             <div class="project-tags">
               <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">Dart</span>
               <span class="tech-tag">Bloc</span>
               <span class="tech-tag">Razorpay</span>
               <span class="tech-tag">AppsFlyer</span>
             </div>
           </div>
           <div class="project-links">
-            <a href="https://steamee.onelink.me/4vKI/t74tv2n0" target="_blank" class="link-btn">
-              Campaign Link <i data-lucide="arrow-up-right"></i>
+            <a href="https://play.google.com/store/apps/details?id=com.micandmac.ironman&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="https://apps.apple.com/in/app/steamee/id1396394518" target="_blank" class="link-btn">
+              App Store <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
         </div>
 
-        <div class="project-card">
+        <!-- 2. Steamee Operations -->
+        <div class="project-card" data-category="ecommerce ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Operations Management</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Steamee — Operations</h3>
+            <p class="project-desc">Internal service operations and fulfillment coordination app built and deployed for iOS teams.</p>
+            <ul class="project-highlights">
+              <li>Real-time order dispatch, operational status updates & task tracking.</li>
+              <li>Managed iOS provisioning, signing certificates, and App Store release.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">iOS</span>
+              <span class="tech-tag">App Store Connect</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/steamee-operations/id6765648285" target="_blank" class="link-btn">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Steamee Partner -->
+        <div class="project-card" data-category="ecommerce ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Partner Management</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Steamee — Partner</h3>
+            <p class="project-desc">Partner operations and vendor management application published to the Apple App Store.</p>
+            <ul class="project-highlights">
+              <li>Partner order acceptance, scheduling, and earnings workflows.</li>
+              <li>iOS build configuration, signing & App Store guidelines compliance.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Xcode</span>
+              <span class="tech-tag">iOS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/steamee-partner/id6764336652" target="_blank" class="link-btn">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Bespoke User -->
+        <div class="project-card" data-category="ecommerce">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">E-Commerce</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Bespoke — User</h3>
+            <p class="project-desc">Complete mobile e-commerce platform covering the full customer browsing and buying cycle.</p>
+            <ul class="project-highlights">
+              <li>Product catalog, dynamic cart, wishlist & checkout flows.</li>
+              <li>Integrated real-time chat functionality & payment APIs.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">Payments</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.service.bespoke&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. Vriksh -->
+        <div class="project-card" data-category="ecommerce ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Consumer & Commerce</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Vriksh</h3>
+            <p class="project-desc">Cross-platform mobile application built with Flutter Bloc and deployed to the Apple App Store.</p>
+            <ul class="project-highlights">
+              <li>Responsive UI architecture with clean Bloc state management.</li>
+              <li>End-to-end iOS signing, TestFlight validation & App Store deployment.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">iOS</span>
+              <span class="tech-tag">App Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/vrikshh/id6836721366" target="_blank" class="link-btn">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. Adverise Caregiver -->
+        <div class="project-card" data-category="healthcare">
           <div>
             <div class="project-meta">
               <span class="project-category">Healthcare & Security</span>
-              <span class="project-platform">Android + iOS</span>
+              <span class="project-platform">Android</span>
             </div>
-            <h3 class="project-title">Adverise Caregiver App</h3>
+            <h3 class="project-title">Adverise — Caregiver</h3>
             <p class="project-desc">Secure patient-care platform designed for caregiver assignment, medical logging, and strict data privacy.</p>
             <ul class="project-highlights">
               <li>MPIN-based login and screenshot blocking for patient privacy.</li>
@@ -808,25 +969,74 @@
             </ul>
             <div class="project-tags">
               <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
               <span class="tech-tag">MPIN Security</span>
               <span class="tech-tag">Screen Protection</span>
-              <span class="tech-tag">KYC</span>
             </div>
           </div>
           <div class="project-links">
-            <a href="https://drive.google.com/file/d/1JZXxryZQ9IbPTMq744WaKNJsw4wZy41H/view?usp=drive_link" target="_blank" class="link-btn">
-              Download App <i data-lucide="download"></i>
-            </a>
+            <span class="link-btn" style="opacity: 0.6; cursor: default;">Healthcare / Enterprise</span>
           </div>
         </div>
 
-        <div class="project-card">
+        <!-- 7. PharmaAudit Counter & Manager -->
+        <div class="project-card" data-category="healthcare">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Pharma Audit Suite</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">PharmaAudit (Counter & Manager)</h3>
+            <p class="project-desc">Dual-role pharmaceutical stock auditing and compliance suite for pharmacy counters and audit managers.</p>
+            <ul class="project-highlights">
+              <li><strong>Counter App:</strong> Rapid pharmacy stock verification, batch audits & discrepancy logs.</li>
+              <li><strong>Manager App:</strong> Multi-store audit oversight, approval workflows & summary reports.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Role-Based Access</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn" style="opacity: 0.6; cursor: default;">Enterprise Suite</span>
+          </div>
+        </div>
+
+        <!-- 8. PharmaBlitz MR & Manager -->
+        <div class="project-card" data-category="healthcare">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Pharma Field Force</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">PharmaBlitz (MR & Manager)</h3>
+            <p class="project-desc">Pharmaceutical field force automation suite built for Medical Representatives and regional managers.</p>
+            <ul class="project-highlights">
+              <li><strong>MR App:</strong> Doctor visit scheduling, e-detailing logs, sample tracking & daily reporting.</li>
+              <li><strong>Manager App:</strong> Territory coverage tracking, joint field work & MR performance analytics.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">GPS Check-In</span>
+              <span class="tech-tag">Pharma CRM</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn" style="opacity: 0.6; cursor: default;">Enterprise Suite</span>
+          </div>
+        </div>
+
+        <!-- 9. Agni Steel Manager -->
+        <div class="project-card" data-category="sales">
           <div>
             <div class="project-meta">
               <span class="project-category">Enterprise Oversight</span>
               <span class="project-platform">Android</span>
             </div>
-            <h3 class="project-title">Agni Steel Manager App</h3>
+            <h3 class="project-title">Agni — Manager</h3>
             <p class="project-desc">Executive field management system providing real-time oversight of BDEs, SOs, and site operations.</p>
             <ul class="project-highlights">
               <li>Live GPS tracking and performance reports for BDEs and SOs.</li>
@@ -841,17 +1051,20 @@
             </div>
           </div>
           <div class="project-links">
-            <span class="link-btn" style="opacity: 0.6; cursor: default;">Enterprise / Internal</span>
+            <a href="https://play.google.com/store/apps/details?id=com.agni.agnimanager&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
           </div>
         </div>
 
-        <div class="project-card">
+        <!-- 10. Agni Telecaller -->
+        <div class="project-card" data-category="sales">
           <div>
             <div class="project-meta">
               <span class="project-category">Tele-Sales & CRM</span>
               <span class="project-platform">Android</span>
             </div>
-            <h3 class="project-title">Agni Telecaller App</h3>
+            <h3 class="project-title">Agni — Telecaller</h3>
             <p class="project-desc">Lead engagement and call tracking tool built to streamline customer follow-ups and BDE assignments.</p>
             <ul class="project-highlights">
               <li>Native dialer navigation with automatic post-call duration capture.</li>
@@ -860,147 +1073,283 @@
             </ul>
             <div class="project-tags">
               <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
               <span class="tech-tag">Call Tracking</span>
               <span class="tech-tag">Lead CRM</span>
-              <span class="tech-tag">REST APIs</span>
             </div>
           </div>
           <div class="project-links">
-            <span class="link-btn" style="opacity: 0.6; cursor: default;">Enterprise / Internal</span>
+            <a href="https://play.google.com/store/apps/details?id=com.micandmac.agnitelecallerapp&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
           </div>
         </div>
 
-        <div class="project-card">
+        <!-- 11. Isteel BDM & Project User -->
+        <div class="project-card" data-category="sales">
           <div>
             <div class="project-meta">
-              <span class="project-category">CRM / Tracking</span>
+              <span class="project-category">Steel Sales & CRM</span>
               <span class="project-platform">Android</span>
             </div>
-            <h3 class="project-title">Prominance</h3>
-            <p class="project-desc">CRM & lead management platform with background operations and live tracking features.</p>
+            <h3 class="project-title">Isteel (BDM & Project User)</h3>
+            <p class="project-desc">Multi-role enterprise sales and project tracking platform for Business Development Managers and project users.</p>
+            <ul class="project-highlights">
+              <li>Site lead capture, project pipeline tracking, and dealer visit logging.</li>
+              <li>Unified Flutter Bloc architecture supporting distinct BDM and Project User roles.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Field CRM</span>
+              <span class="tech-tag">GPS Tracking</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=mic.vipl.isteelexecutive&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 12. Sakthi Steels Executive & Manager -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Sales & Inventory</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Sakthi Steels (Executive & Manager)</h3>
+            <p class="project-desc">Dual-role field sales automation, voucher creation, inventory tracking, and team management suite.</p>
+            <ul class="project-highlights">
+              <li><strong>Executive App:</strong> Customer visit reporting, order booking & voucher generation.</li>
+              <li><strong>Manager App:</strong> Field executive monitoring, approvals & regional sales metrics.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Sales Automation</span>
+              <span class="tech-tag">Play Console</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.sakthi.steels&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 13. SK Steels -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Field Sales & Orders</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">SK Steels</h3>
+            <p class="project-desc">Enterprise steel distribution and field sales application for dealer management and order workflows.</p>
+            <ul class="project-highlights">
+              <li>Dealer check-ins, order placement, and real-time stock visibility.</li>
+              <li>Built with modular Flutter Bloc architecture and RESTful API integration.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">Play Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.micandmac.sksteels&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 14. Prominance BDO -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">CRM / Field Tracking</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Prominance — BDO</h3>
+            <p class="project-desc">CRM & lead management platform with background operations and live field tracking features.</p>
             <ul class="project-highlights">
               <li>Real-time GPS tracking & check-in/check-out mechanisms.</li>
               <li>Background location services & call activity tracking.</li>
-              <li>Engineered using scalable Bloc state management.</li>
             </ul>
             <div class="project-tags">
               <span class="tech-tag">Flutter</span>
               <span class="tech-tag">Bloc</span>
               <span class="tech-tag">GPS</span>
               <span class="tech-tag">Background Tasks</span>
-              <span class="tech-tag">REST APIs</span>
             </div>
           </div>
           <div class="project-links">
-            <a href="https://play.google.com/store/apps/details?id=com.prominance.bdo" target="_blank" class="link-btn">
+            <a href="https://play.google.com/store/search?q=prominance%20bdo&c=apps&hl=en_IN" target="_blank" class="link-btn">
               Play Store <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
         </div>
 
-        <div class="project-card">
+        <!-- 15. Uniframe BDO -->
+        <div class="project-card" data-category="sales">
           <div>
             <div class="project-meta">
-              <span class="project-category">Partner Management</span>
-              <span class="project-platform">iOS</span>
-            </div>
-            <h3 class="project-title">Steamee Partner</h3>
-            <p class="project-desc">Partner operations and management application published to the Apple App Store.</p>
-            <ul class="project-highlights">
-              <li>iOS build configuration, provisioning profiles & signing.</li>
-              <li>App Store Connect release management & guidelines compliance.</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">iOS</span>
-              <span class="tech-tag">Xcode</span>
-              <span class="tech-tag">App Store Connect</span>
-            </div>
-          </div>
-          <div class="project-links">
-            <a href="https://apps.apple.com/in/app/steamee-partner/id6764336652" target="_blank" class="link-btn">
-              App Store <i data-lucide="arrow-up-right"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div>
-            <div class="project-meta">
-              <span class="project-category">E-Commerce</span>
-              <span class="project-platform">Android + iOS</span>
-            </div>
-            <h3 class="project-title">Bespoke</h3>
-            <p class="project-desc">Complete mobile e-commerce platform covering the full customer buying cycle.</p>
-            <ul class="project-highlights">
-              <li>Product catalog, dynamic cart, wishlist & checkout flows.</li>
-              <li>Integrated real-time chat functionality & payment APIs.</li>
-            </ul>
-            <div class="project-tags">
-              <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">REST APIs</span>
-              <span class="tech-tag">Payment Integration</span>
-              <span class="tech-tag">UI/UX</span>
-            </div>
-          </div>
-          <div class="project-links">
-            <span class="link-btn" style="opacity: 0.6; cursor: default;">Internal / Production</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div>
-            <div class="project-meta">
-              <span class="project-category">Sales & Inventory</span>
+              <span class="project-category">Field Sales & CRM</span>
               <span class="project-platform">Android</span>
             </div>
-            <h3 class="project-title">Sakthi Steels & HomeWorks</h3>
-            <p class="project-desc">Field sales automation, voucher creation, inventory management, and quote tools.</p>
+            <h3 class="project-title">Uniframe — BDO</h3>
+            <p class="project-desc">Business Development Officer application for client site tracking, quotations, and lead follow-ups.</p>
             <ul class="project-highlights">
-              <li>Customer visit reporting & real-time inventory screens.</li>
-              <li>Engineered reusable Flutter UI components for enterprise teams.</li>
+              <li>Geo-tagged client check-ins, daily activity logs & order pipeline tracking.</li>
+              <li>Engineered with scalable Bloc state management and REST APIs.</li>
             </ul>
             <div class="project-tags">
               <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">Sales Automation</span>
-              <span class="tech-tag">Play Console</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">GPS Tracking</span>
+              <span class="tech-tag">REST APIs</span>
             </div>
           </div>
           <div class="project-links">
-            <a href="https://play.google.com/store/apps/details?id=com.sakthi.steels" target="_blank" class="link-btn">
-              Sakthi Steels <i data-lucide="arrow-up-right"></i>
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.homeworks.bdo" target="_blank" class="link-btn">
-              HomeWorks <i data-lucide="arrow-up-right"></i>
+            <a href="https://play.google.com/store/apps/details?id=com.prominance_uniframe.bdo&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
         </div>
 
-        <div class="project-card">
+        <!-- 16. Unicel BDO -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Field Sales & CRM</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Unicel — BDO</h3>
+            <p class="project-desc">Field sales operations and lead management application for Business Development Officers.</p>
+            <ul class="project-highlights">
+              <li>Automated visit attendance, lead qualification, and follow-up schedules.</li>
+              <li>Published and maintained on Google Play Store.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Lead CRM</span>
+              <span class="tech-tag">Play Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/search?q=uniceil%20bdo&c=apps&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 17. Homeworks BDO -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Field Operations</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Homeworks — BDO</h3>
+            <p class="project-desc">Field sales automation, customer visit reporting, and quotation workflow app for BDO teams.</p>
+            <ul class="project-highlights">
+              <li>Site survey forms, client check-in/out & real-time status reporting.</li>
+              <li>Reusable Flutter UI components engineered for fast field data entry.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Field Automation</span>
+              <span class="tech-tag">Play Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.homeworks.bdo&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 18. PMS -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Marketing & Field Sales</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">PMS Marketing</h3>
+            <p class="project-desc">Marketing and field distribution management app built for territory reporting and client outreach.</p>
+            <ul class="project-highlights">
+              <li>Field campaign tracking, visit logs, and territory performance views.</li>
+              <li>Production deployment and release maintenance on Play Console.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">REST APIs</span>
+              <span class="tech-tag">Play Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.pms.marketing&hl=en_IN" target="_blank" class="link-btn">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 19. Taiyo Feed Force -->
+        <div class="project-card" data-category="sales ios">
           <div>
             <div class="project-meta">
               <span class="project-category">Distribution & Field Sales</span>
-              <span class="project-platform">Android + iOS</span>
+              <span class="project-platform">iOS</span>
             </div>
-            <h3 class="project-title">Taiyo Feed Force & PMS</h3>
-            <p class="project-desc">Field distribution and sales modules built with responsive workflows and REST APIs.</p>
+            <h3 class="project-title">Taiyo Feed Force</h3>
+            <p class="project-desc">Field distribution and sales force application built with responsive workflows and deployed to iOS.</p>
             <ul class="project-highlights">
-              <li>Multi-tier distribution workflows and reporting modules.</li>
-              <li>Managed production deployments on both App Store and Play Store.</li>
+              <li>Multi-tier dealer distribution workflows and daily sales reporting.</li>
+              <li>Configured iOS signing, build archives, and App Store Connect release.</li>
             </ul>
             <div class="project-tags">
               <span class="tech-tag">Flutter</span>
-              <span class="tech-tag">REST APIs</span>
-              <span class="tech-tag">iOS / Android</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">iOS</span>
+              <span class="tech-tag">App Store Connect</span>
             </div>
           </div>
           <div class="project-links">
             <a href="https://apps.apple.com/in/app/taiyo-feed-force/id6783748946" target="_blank" class="link-btn">
               App Store <i data-lucide="arrow-up-right"></i>
             </a>
-            <a href="https://play.google.com/store/apps/details?id=com.pms.marketing" target="_blank" class="link-btn">
-              Play Store <i data-lucide="arrow-up-right"></i>
-            </a>
+          </div>
+        </div>
+
+        <!-- 20. Surv Consumer & Surv User -->
+        <div class="project-card" data-category="ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Cross-Platform iOS</span>
+              <span class="project-platform">iOS (React Native)</span>
+            </div>
+            <h3 class="project-title">Surv (Consumer & User)</h3>
+            <p class="project-desc">Dual React Native mobile applications configured, signed, and supported for iOS deployment.</p>
+            <ul class="project-highlights">
+              <li>iOS Xcode workspace setup, provisioning profiles & certificate management.</li>
+              <li>Cross-device iOS launch debugging, TestFlight builds & production support.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">React Native</span>
+              <span class="tech-tag">iOS</span>
+              <span class="tech-tag">Xcode</span>
+              <span class="tech-tag">TestFlight</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn" style="opacity: 0.6; cursor: default;">iOS Deployed & Supported</span>
           </div>
         </div>
 
@@ -1025,7 +1374,7 @@
             </div>
             <span class="timeline-company">Mic and Mac Solutions Pvt Ltd</span>
             <ul class="timeline-list">
-              <li>Architecting and maintaining cross-platform Flutter applications for Android and iOS across 10+ enterprise and commercial projects.</li>
+              <li>Architecting and maintaining cross-platform Flutter & React Native applications for Android and iOS across 20+ enterprise and commercial projects.</li>
               <li>Executing production releases via Google Play Console and App Store Connect with strict adherence to store compliance.</li>
               <li>Managing iOS/Android build configurations, certificates, provisioning profiles, and code signing workflows.</li>
               <li>Integrating Razorpay, Firebase Cloud Messaging, MoEngage SDK, and AppsFlyer OneLink deep linking.</li>
@@ -1081,6 +1430,7 @@
           <div class="stack-pills">
             <span class="stack-pill">Flutter</span>
             <span class="stack-pill">Dart</span>
+            <span class="stack-pill">React Native</span>
             <span class="stack-pill">Android</span>
             <span class="stack-pill">iOS</span>
             <span class="stack-pill">Xcode</span>
@@ -1127,6 +1477,7 @@
           <div class="stack-pills">
             <span class="stack-pill">Google Play Console</span>
             <span class="stack-pill">App Store Connect</span>
+            <span class="stack-pill">TestFlight</span>
             <span class="stack-pill">App Signing</span>
             <span class="stack-pill">Provisioning</span>
           </div>
@@ -1214,6 +1565,28 @@
   <script>
     // Initialize Lucide Icons
     lucide.createIcons();
+
+    // Project Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category');
+          if (filter === 'all' || categories.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>
