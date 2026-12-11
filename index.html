@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1618,4 +1618,2282 @@
     });
   </script>
 </body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeromsundar Y — Senior Flutter & Mobile Engineer</title>
+  <meta name="description" content="Jeromsundar Y is a Flutter & Cross-Platform Mobile Developer architecting and deploying 20+ production Android and iOS applications across e-commerce, healthcare, pharma, and enterprise field operations." />
+  
+  <meta property="og:title" content="Jeromsundar Y — Flutter & Mobile Developer" />
+  <meta property="og:description" content="Production-grade Flutter & React Native applications engineered for scale, security, and seamless store delivery." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-base: #06070a;
+      --bg-elevated: #0c0e14;
+      --bg-card: rgba(16, 19, 28, 0.72);
+      --bg-card-hover: rgba(22, 26, 38, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(99, 102, 241, 0.45);
+      
+      --accent-indigo: #6366f1;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #06b6d4 100%);
+      --accent-glow: 0 0 32px rgba(99, 102, 241, 0.22);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: all 0.28s var(--ease-out);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Architectural Background */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(ellipse 60% 50% at 15% 10%, rgba(99, 102, 241, 0.11), transparent),
+        radial-gradient(ellipse 50% 45% at 85% 30%, rgba(6, 182, 212, 0.08), transparent),
+        radial-gradient(ellipse 60% 50% at 50% 90%, rgba(59, 130, 246, 0.06), transparent);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 40%, transparent 100%);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 1220px;
+      z-index: 1000;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      background: rgba(10, 12, 18, 0.78);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      padding: 0 22px;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-gradient);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    /* Section Headers */
+    section {
+      padding: 104px 0;
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 2.65rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+
+    .section-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 1.05rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding-top: 164px;
+      padding-bottom: 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: 3.85rem;
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      margin-bottom: 22px;
+    }
+
+    .hero-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 34px;
+      max-width: 620px;
+    }
+
+    .hero-sub strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Hero Architecture Card */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), var(--accent-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .window-dots span:nth-child(1) { background: #ef4444; opacity: 0.75; }
+    .window-dots span:nth-child(2) { background: #f59e0b; opacity: 0.75; }
+    .window-dots span:nth-child(3) { background: #10b981; opacity: 0.75; }
+
+    .hero-card-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+    }
+
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .spec-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--accent-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spec-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .spec-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .spec-meta {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+    }
+
+    .stat-number {
+      font-size: 2.1rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(180deg, #fff 20%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Projects Toolbar (Filters + Search) */
+    .projects-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 7px 15px;
+      border-radius: var(--radius-full);
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 250px;
+      flex-grow: 1;
+      max-width: 320px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(6, 7, 10, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      padding: 8px 14px 8px 38px;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .results-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Project Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+
+    .project-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .project-platform {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .project-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.91rem;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .project-highlights {
+      list-style: none;
+      margin-bottom: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .project-highlights li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+      line-height: 1.5;
+    }
+
+    .project-highlights li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: var(--accent-indigo);
+      font-weight: bold;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .tech-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 9px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      z-index: 2;
+    }
+
+    .link-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .link-btn:hover {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #fff;
+    }
+
+    .link-btn.badge-internal {
+      background: rgba(255, 255, 255, 0.025);
+      border-color: var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .link-btn.badge-internal:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Project Details Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(4, 5, 8, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: #0e111a;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      max-width: 620px;
+      width: 100%;
+      padding: 36px;
+      position: relative;
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.65), var(--accent-glow);
+      transform: translateY(12px);
+      transition: transform 0.28s var(--ease-out);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+      max-width: 880px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-indigo), var(--accent-cyan), rgba(255, 255, 255, 0.06));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -36px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 3px solid var(--accent-indigo);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+    }
+
+    .timeline-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .timeline-card:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .timeline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-role {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timeline-company {
+      color: var(--accent-cyan);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+    }
+
+    .timeline-list {
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .timeline-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 9px;
+    }
+
+    .timeline-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent-indigo);
+    }
+
+    /* Tech Stack Grid */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .stack-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      transition: var(--transition);
+    }
+
+    .stack-category:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-3px);
+    }
+
+    .stack-cat-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stack-cat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: var(--accent-indigo);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stack-cat-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .stack-pill:hover {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: var(--border-accent);
+      color: var(--text-primary);
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 22px;
+      max-width: 920px;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .edu-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .edu-degree {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .edu-inst {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .edu-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.12), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.14), transparent 55%),
+                  var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 68px 40px;
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .contact-title {
+      font-size: 2.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .contact-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .contact-sub {
+      color: var(--text-secondary);
+      font-size: 1.08rem;
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .social-links a svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .social-links a:hover {
+      background: var(--accent-indigo);
+      border-color: var(--accent-indigo);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero-title {
+        font-size: 3rem;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      header {
+        top: 10px;
+        width: calc(100% - 20px);
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 128px;
+      }
+      .hero-title {
+        font-size: 2.45rem;
+      }
+      .section-title {
+        font-size: 2.05rem;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+      .contact-card {
+        padding: 44px 22px;
+      }
+      .contact-title {
+        font-size: 2.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="logo">
+        <span class="logo-mark">JY</span>
+        <span>Jeromsundar<span style="color: var(--accent-cyan);">.</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#stack">Tech Stack</a></li>
+        <li><a href="#about">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to Opportunities
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">
+            <i data-lucide="terminal" style="width:14px;height:14px;color:var(--accent-cyan);"></i>
+            <span>Flutter & Cross-Platform Mobile Engineer</span>
+          </div>
+          <h1 class="hero-title">
+            Engineering reliable mobile apps <span>built for scale.</span>
+          </h1>
+          <p class="hero-sub">
+            I'm <strong>Jeromsundar Y</strong>, a Flutter Developer with 1.5+ years of production experience architecting, maintaining, and publishing <strong>20+ Android & iOS applications</strong> across e-commerce, healthcare, pharma, and enterprise field operations.
+          </p>
+          <div class="hero-ctas">
+            <a href="#work" class="btn btn-primary">
+              <i data-lucide="layers"></i> Explore 20+ Apps
+            </a>
+            <a href="mailto:jeromsundar61@gmail.com" class="btn btn-secondary">
+              <i data-lucide="mail"></i> Get in Touch
+            </a>
+            <a href="https://github.com/jeromsundar" target="_blank" class="btn btn-secondary">
+              <i data-lucide="github"></i> GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Engineering Highlights Card -->
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="hero-card-tag">production_stack.dart</span>
+          </div>
+          <div class="spec-list">
+            <div class="spec-row">
+              <div class="spec-icon"><i data-lucide="cpu"></i></div>
+              <div>
+                <span class="spec-title">Clean Bloc Architecture</span>
+                <span class="spec-meta">Predictable state, modular repositories & offline-first outbox sync</span>
+              </div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-icon"><i data-lucide="map-pin"></i></div>
+              <div>
+                <span class="spec-title">Field Force & Live Telemetry</span>
+                <span class="spec-meta">Geofenced check-ins, live GPS trails, OCR scanning & call logs</span>
+              </div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-icon"><i data-lucide="credit-card"></i></div>
+              <div>
+                <span class="spec-title">Payments & Growth Attribution</span>
+                <span class="spec-meta">Razorpay, Stripe Connect, MoEngage, FCM & AppsFlyer OneLink</span>
+              </div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-icon"><i data-lucide="rocket"></i></div>
+              <div>
+                <span class="spec-title">End-to-End Store Releases</span>
+                <span class="spec-meta">Google Play Console, App Store Connect, Xcode signing & TestFlight</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number">20+</span>
+          <span class="stat-label">Production Mobile Apps</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">1.5+ Yrs</span>
+          <span class="stat-label">Commercial Experience</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">iOS & Android</span>
+          <span class="stat-label">Flutter & React Native</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">5+ Domains</span>
+          <span class="stat-label">Commerce, Pharma, Healthcare & CRM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Work Section -->
+  <section id="work">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">01 // Production Portfolio</span>
+        <h2 class="section-title">Shipped <span>applications.</span></h2>
+        <p class="section-desc">Explore commercial consumer apps, enterprise field-force suites, and iOS/Android releases. Click any card for full store details or launch directly on Play Store / App Store.</p>
+      </div>
+
+      <!-- Filter + Search Toolbar -->
+      <div class="projects-toolbar">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Projects</button>
+          <button class="filter-btn" data-filter="ecommerce">Consumer & Commerce</button>
+          <button class="filter-btn" data-filter="sales">Field Sales & CRM</button>
+          <button class="filter-btn" data-filter="healthcare">Healthcare & Pharma</button>
+          <button class="filter-btn" data-filter="ios">iOS & React Native</button>
+        </div>
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="projectSearch" class="search-input" placeholder="Search apps, features, SDKs..." />
+        </div>
+      </div>
+
+      <div class="results-meta" id="resultsCount">Showing 21 shipped project suites (23 applications)</div>
+
+      <div class="projects-grid" id="projectsGrid">
+
+        <!-- 1. Steamee User -->
+        <div class="project-card" data-category="ecommerce ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">On-Demand Service</span>
+              <span class="project-platform">Android + iOS</span>
+            </div>
+            <h3 class="project-title">Steamee — User</h3>
+            <p class="project-desc">On-demand doorstep steam ironing app enabling pickup scheduling, subscription packages, and live order tracking.</p>
+            <ul class="project-highlights">
+              <li>Zip-tag bag tracking, OTP delivery verification & prepaid wallet payments.</li>
+              <li>Integrated Razorpay, MoEngage SDK & AppsFlyer OneLink attribution.</li>
+              <li>Live pickup/pressing/delivery status pipeline & dynamic rate cards.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Razorpay</span>
+              <span class="tech-tag">AppsFlyer</span>
+              <span class="tech-tag">MoEngage</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.micandmac.ironman&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+            <a href="https://apps.apple.com/in/app/steamee/id1396394518" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2. Steamee Partner -->
+        <div class="project-card" data-category="ecommerce ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Partner Workflow</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Steamee — Partner</h3>
+            <p class="project-desc">Workflow and service management app for independent ironing professionals and delivery partners on the SteamEE platform.</p>
+            <ul class="project-highlights">
+              <li>Priority-based pickup requests, cloth count tracking & pressing status updates.</li>
+              <li>Turn-by-turn customer navigation, attendance reports & delivery completion.</li>
+              <li>iOS signing, provisioning profiles & App Store Connect release.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Maps Navigation</span>
+              <span class="tech-tag">iOS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/steamee-partner/id6764336652" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Steamee Operations -->
+        <div class="project-card" data-category="sales ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Operations & Field Force</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Steamee — Operations</h3>
+            <p class="project-desc">Centralized field sales, beat planning, and distribution operations app built and deployed for iOS teams.</p>
+            <ul class="project-highlights">
+              <li>Selfie-verified attendance, beat/tour planning & geofence customer visits.</li>
+              <li>Order booking, camera expense bill capture & real-time team visibility.</li>
+              <li>Managed Xcode build archive, signing & App Store deployment.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Geofencing</span>
+              <span class="tech-tag">iOS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/steamee-operations/id6765648285" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Bespoke User -->
+        <div class="project-card" data-category="ecommerce">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Fashion E-Commerce</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">BeSpoke — User</h3>
+            <p class="project-desc">Boutique and independent fashion designer marketplace enabling ready-to-wear shopping and made-to-order customization.</p>
+            <ul class="project-highlights">
+              <li>Custom body measurements, fabric swaps & stitch/neckline/trim customization.</li>
+              <li>Boutique-wise & designer-wise portfolio browsing with live stitching-to-delivery tracking.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Custom Orders</span>
+              <span class="tech-tag">Order Tracking</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.service.bespoke&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5. Vrikshh Furniture Studio -->
+        <div class="project-card" data-category="ecommerce ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Digital Catalogue</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Vrikshh — Furniture Studio</h3>
+            <p class="project-desc">Digital furniture showroom catalogue designed for sales officers to showcase collections, pricing, and specs to customers.</p>
+            <ul class="project-highlights">
+              <li>13+ categorized furniture collections with pricing, new arrivals & best sellers.</li>
+              <li>Mobile OTP registration with admin approval workflow & iOS App Store release.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">OTP Auth</span>
+              <span class="tech-tag">iOS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/vrikshh/id6836721366" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 6. Surv Consumer (UAE) -->
+        <div class="project-card" data-category="ecommerce ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">UAE Home Services</span>
+              <span class="project-platform">iOS (React Native)</span>
+            </div>
+            <h3 class="project-title">Surv — Consumer</h3>
+            <p class="project-desc">On-demand UAE home services marketplace connecting residents with verified professionals across 7+ service categories.</p>
+            <ul class="project-highlights">
+              <li>10-digit Makani address lookup, live provider route/ETA & bilingual English/Arabic UI.</li>
+              <li>Site visit quotations, escrow card payments in AED & job warranties.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">React Native</span>
+              <span class="tech-tag">iOS</span>
+              <span class="tech-tag">Live Map ETA</span>
+              <span class="tech-tag">Arabic RTL</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn badge-internal">iOS Deployed & Supported</span>
+          </div>
+        </div>
+
+        <!-- 7. Surv Provider -->
+        <div class="project-card" data-category="sales ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">UAE Service Provider</span>
+              <span class="project-platform">iOS (React Native)</span>
+            </div>
+            <h3 class="project-title">Surv — Provider</h3>
+            <p class="project-desc">Companion app for UAE freelancers and multi-branch service businesses to manage jobs, staff, quotations, and payouts.</p>
+            <ul class="project-highlights">
+              <li>6-digit job start verification, Makani/Waze navigation & team job reassignment.</li>
+              <li>Multi-branch Emirates coverage, Stripe Connect AED payouts & Arabic RTL support.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">React Native</span>
+              <span class="tech-tag">Stripe Connect</span>
+              <span class="tech-tag">Xcode</span>
+              <span class="tech-tag">iOS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn badge-internal">iOS Deployed & Supported</span>
+          </div>
+        </div>
+
+        <!-- 8. AdvArise Caregiver -->
+        <div class="project-card" data-category="healthcare">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Healthcare & Security</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">AdvArise — Caregiver</h3>
+            <p class="project-desc">Mobile companion for field and freelance caregivers managing patient visits, vitals, emergency SOS, and payouts.</p>
+            <ul class="project-highlights">
+              <li>OTP + 4-digit MPIN security, KYC/bank verification & selfie/GPS shift attendance.</li>
+              <li>Patient vitals recording, time-scheduled care checklists & live GPS SOS alerts.</li>
+              <li>Bilingual English & Tamil (தமிழ்) interface with Light/Dark theme support.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">MPIN & SOS</span>
+              <span class="tech-tag">Bilingual (EN/TA)</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn badge-internal">Healthcare / Enterprise</span>
+          </div>
+        </div>
+
+        <!-- 9. PharmAudit Counter & Manager -->
+        <div class="project-card" data-category="healthcare">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Pharma Inventory Audit</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">PharmAudit (Counter & Manager)</h3>
+            <p class="project-desc">Offline-first pharmacy inventory audit app connecting floor counters, managers, and owners with blind counting and OCR.</p>
+            <ul class="project-highlights">
+              <li><strong>Counter:</strong> Blind rack QR counting, camera label OCR for batch/expiry & NDPS witness checks.</li>
+              <li><strong>Manager & Owner:</strong> Live variance reconciliation, duplicate-safe outbox sync & PDF/Excel/Word sign-off.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Label OCR</span>
+              <span class="tech-tag">Offline-First Sync</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn badge-internal">Enterprise Suite (2 Apps)</span>
+          </div>
+        </div>
+
+        <!-- 10. PharmaBlitz MR & Manager -->
+        <div class="project-card" data-category="healthcare">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Pharma Field Force</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">PharmaBlitz (MR & Manager)</h3>
+            <p class="project-desc">White-label pharmaceutical field-force automation app for medical representatives (MRs) and sales managers.</p>
+            <ul class="project-highlights">
+              <li><strong>MR:</strong> Geofenced doctor/chemist visits, product e-detailing, sample tracking, GST orders & DCRs.</li>
+              <li><strong>Manager:</strong> Monthly tour plans, live team GPS trails, receipt expense approvals & single-device lock.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Geofencing</span>
+              <span class="tech-tag">White-Label</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <span class="link-btn badge-internal">Enterprise Suite (2 Apps)</span>
+          </div>
+        </div>
+
+        <!-- 11. Sakthi Steels Executive & Manager -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Steel Sales & Field Ops</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Sakthi Steels (Executive & Manager)</h3>
+            <p class="project-desc">Field operations and sales tracking application for Sakthi Steels executives and managers.</p>
+            <ul class="project-highlights">
+              <li>GPS attendance punch-in with vehicle type & speedometer reading capture.</li>
+              <li>Dealer/site registration, individual/joint visits, dealer orders & travel allowance approvals.</li>
+              <li>Live executive map oversight and daily/monthly travel & visit reports.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Live GPS</span>
+              <span class="tech-tag">Order Approvals</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.sakthi.steels&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 12. SK Super TMT -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Field Force & Rewards</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">SK Super TMT (SK Steels)</h3>
+            <p class="project-desc">Field force automation, dealer/influencer engagement, and tonnage-based loyalty rewards app for SK Super TMT.</p>
+            <ul class="project-highlights">
+              <li>GPS-verified construction site photo capture, dealer/influencer registration & lead tracking.</li>
+              <li>Tonnage-linked reward points calculation and in-app gift redemption workflows.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Geo-Tagged Photos</span>
+              <span class="tech-tag">Loyalty Rewards</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.micandmac.sksteels&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 13. Agni Manager -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Enterprise Oversight</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Agni — Manager</h3>
+            <p class="project-desc">Dedicated field team monitoring and performance management app for Agni TMT managers overseeing SOs and BDEs.</p>
+            <ul class="project-highlights">
+              <li>Live GPS location tracking and field coverage monitoring for Sales Officers & BDEs.</li>
+              <li>Work plan reviews, daily activity reports & team performance dashboards.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Live GPS</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.agni.agnimanager&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 14. Agni Telecaller -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Tele-Sales & CRM</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Agni — Telecaller</h3>
+            <p class="project-desc">Closed enterprise tele-calling CRM used by Agni TMT's tele-calling team to manage client databases and log call feedback.</p>
+            <ul class="project-highlights">
+              <li>Client database management, post-call feedback logging & status history tracking.</li>
+              <li>Pan-India Play Store distribution with company-issued secure access.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Call Tracking</span>
+              <span class="tech-tag">Lead CRM</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.micandmac.agnitelecallerapp&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 15. Isteel BDM & Project User -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Supply Chain & Field CRM</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">iForce — Isteel (BDM & Project User)</h3>
+            <p class="project-desc">Enterprise representative app for VIPL Steels Pvt Ltd enabling executives to plan and report daily tasks and site visits.</p>
+            <ul class="project-highlights">
+              <li>Daily task planning, site visit reporting & pan-India supply chain coordination.</li>
+              <li>Admin-provisioned employee authentication for closed enterprise security.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Site Visits</span>
+              <span class="tech-tag">Play Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=mic.vipl.isteelexecutive&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 16. Prominance BDO -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">UPVC Field Sales</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Prominance — BDO</h3>
+            <p class="project-desc">Field sales and activity reporting app for Prominance UPVC Windows & Doors Business Development Officers.</p>
+            <ul class="project-highlights">
+              <li>Fabricator & construction site visit logging with real-time GPS verification.</li>
+              <li>Travel allowance and field expense reimbursement reporting workflows.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Live Location</span>
+              <span class="tech-tag">Expense Claims</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.prominance.bdo&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 17. Uniceil BDO -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Field Workforce Ops</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Uniceil — BDO</h3>
+            <p class="project-desc">Enterprise field workforce app for PWDS Extrusions Pvt Ltd (Uniceil Window Systems) BDOs and fabrication partners.</p>
+            <ul class="project-highlights">
+              <li>Live GPS site visit verification, camera project photo proof & route TA tracking.</li>
+              <li>Business call logging with fabrication partners to generate daily activity reports.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Call Logging</span>
+              <span class="tech-tag">Photo Proof</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/search?q=uniceil%20bdo&c=apps&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 18. Uniframe BDO -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Field Sales & CRM</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Uniframe — BDO</h3>
+            <p class="project-desc">Field sales operations and BDO reporting platform streamlining daily customer visits, meetings, and lead outcomes.</p>
+            <ul class="project-highlights">
+              <li>Real-time visit tracking, meeting scheduling & instant field report submission.</li>
+              <li>Digitized lead capture and manager performance monitoring dashboards.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">GPS Tracking</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.prominance_uniframe.bdo&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 19. Homeworks BDO -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Field Sales & CRM</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">Homeworks — BDO</h3>
+            <p class="project-desc">Mobile field sales solution for BDOs and territory managers to schedule meetings, log visit outcomes, and track leads.</p>
+            <ul class="project-highlights">
+              <li>Real-time field tracking, customer database updates & instant report submission.</li>
+              <li>Scalable Flutter Bloc architecture deployed on Google Play Store.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Lead CRM</span>
+              <span class="tech-tag">Play Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.homeworks.bdo&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 20. PMS -->
+        <div class="project-card" data-category="sales">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Sales Operations</span>
+              <span class="project-platform">Android</span>
+            </div>
+            <h3 class="project-title">PMS — Powerful Marketing & Services</h3>
+            <p class="project-desc">End-to-end sales operations and pipeline management app built exclusively for Powerful Marketing & Services.</p>
+            <ul class="project-highlights">
+              <li>Daily sales activity reporting, customer interaction logs & follow-up reminders.</li>
+              <li>Management stage analytics and team performance tracking from one platform.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Sales Pipeline</span>
+              <span class="tech-tag">Play Store</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://play.google.com/store/apps/details?id=com.pms.marketing&hl=en_IN" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              Play Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 21. Taiyo Feed Force -->
+        <div class="project-card" data-category="sales ios">
+          <div>
+            <div class="project-meta">
+              <span class="project-category">Distribution & Field Force</span>
+              <span class="project-platform">iOS</span>
+            </div>
+            <h3 class="project-title">Taiyo Feed Force</h3>
+            <p class="project-desc">Field sales and distribution management platform for beat planning, geofenced shop check-ins, and order booking.</p>
+            <ul class="project-highlights">
+              <li>Selfie attendance, beat/tour scheduling, geofenced retailer visits & order tracking.</li>
+              <li>Camera expense bill capture, approval workflows & App Store Connect release.</li>
+            </ul>
+            <div class="project-tags">
+              <span class="tech-tag">Flutter</span>
+              <span class="tech-tag">Bloc</span>
+              <span class="tech-tag">Geofencing</span>
+              <span class="tech-tag">iOS</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/in/app/taiyo-feed-force/id6783748946" target="_blank" class="link-btn" onclick="event.stopPropagation()">
+              App Store <i data-lucide="arrow-up-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Empty Filter State -->
+      <div class="empty-state" id="emptyState">
+        <p style="font-size: 1.05rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;">No matching applications found</p>
+        <p style="font-size: 0.9rem;">Try clearing your search query or switching back to "All Projects".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">02 // Career Timeline</span>
+        <h2 class="section-title">Professional <span>experience.</span></h2>
+        <p class="section-desc">Track record of building, scaling, and publishing mobile applications in production environments.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div class="timeline-role">Flutter Developer</div>
+              <div class="timeline-date">May 2025 – Present</div>
+            </div>
+            <span class="timeline-company">Mic and Mac Solutions Pvt Ltd</span>
+            <ul class="timeline-list">
+              <li>Architecting and maintaining cross-platform Flutter & React Native applications for Android and iOS across 20+ enterprise and commercial projects.</li>
+              <li>Executing production releases via Google Play Console and App Store Connect with strict adherence to store review guidelines.</li>
+              <li>Managing iOS/Android build configurations, signing certificates, provisioning profiles, and TestFlight distribution.</li>
+              <li>Integrating Razorpay, Stripe Connect, Firebase Cloud Messaging, MoEngage SDK, and AppsFlyer OneLink deep linking.</li>
+              <li>Building live GPS tracking, geofencing, offline-first outbox sync, camera label OCR scanning, and call tracking workflows.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div class="timeline-role">Flutter Development Intern</div>
+              <div class="timeline-date">Dec 2024 – May 2025</div>
+            </div>
+            <span class="timeline-company">Mic and Mac Solutions Pvt Ltd</span>
+            <ul class="timeline-list">
+              <li>Constructed reusable Flutter UI components and integrated RESTful APIs across multiple client modules.</li>
+              <li>Implemented Bloc state management and responsive multi-device layouts.</li>
+              <li>Participated actively in API debugging, performance tuning, and pre-release QA testing.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div class="timeline-role">Web Development Intern</div>
+              <div class="timeline-date">May 2024 – July 2024</div>
+            </div>
+            <span class="timeline-company">Qantler Technologies</span>
+            <ul class="timeline-list">
+              <li>Built local-storage-based frontend modules utilizing modern HTML5, CSS3, and JavaScript.</li>
+              <li>Strengthened core foundation in responsive design and software architecture principles.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section id="stack">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">03 // Capabilities & Tooling</span>
+        <h2 class="section-title">Technical <span>stack.</span></h2>
+        <p class="section-desc">Frameworks, SDKs, and deployment pipelines used to ship reliable mobile software.</p>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-category">
+          <div class="stack-cat-title">
+            <span class="stack-cat-icon"><i data-lucide="smartphone"></i></span>
+            Mobile Engineering
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill">Flutter</span>
+            <span class="stack-pill">Dart</span>
+            <span class="stack-pill">React Native</span>
+            <span class="stack-pill">Android</span>
+            <span class="stack-pill">iOS</span>
+            <span class="stack-pill">Xcode</span>
+            <span class="stack-pill">Android Studio</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title">
+            <span class="stack-cat-icon"><i data-lucide="layers"></i></span>
+            Architecture & State
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill">Bloc Pattern</span>
+            <span class="stack-pill">Clean Architecture</span>
+            <span class="stack-pill">Offline-First Sync</span>
+            <span class="stack-pill">Repository Pattern</span>
+            <span class="stack-pill">OOP & DSA</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title">
+            <span class="stack-cat-icon"><i data-lucide="server"></i></span>
+            API & Networking
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill">RESTful APIs</span>
+            <span class="stack-pill">JSON Serialization</span>
+            <span class="stack-pill">Dio / HTTP</span>
+            <span class="stack-pill">Postman</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title">
+            <span class="stack-cat-icon"><i data-lucide="zap"></i></span>
+            SDKs & Native Features
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill">Razorpay & Stripe</span>
+            <span class="stack-pill">MoEngage</span>
+            <span class="stack-pill">AppsFlyer OneLink</span>
+            <span class="stack-pill">Firebase (FCM / Auth)</span>
+            <span class="stack-pill">GPS & Geofencing</span>
+            <span class="stack-pill">ML Kit Label OCR</span>
+            <span class="stack-pill">Call Log Tracking</span>
+            <span class="stack-pill">MPIN & Screen Security</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title">
+            <span class="stack-cat-icon"><i data-lucide="upload-cloud"></i></span>
+            Release & DevOps
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill">Google Play Console</span>
+            <span class="stack-pill">App Store Connect</span>
+            <span class="stack-pill">TestFlight</span>
+            <span class="stack-pill">App Signing</span>
+            <span class="stack-pill">Provisioning Profiles</span>
+          </div>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-cat-title">
+            <span class="stack-cat-icon"><i data-lucide="database"></i></span>
+            Storage & Databases
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill">Hive</span>
+            <span class="stack-pill">SQLite</span>
+            <span class="stack-pill">MySQL</span>
+            <span class="stack-pill">MongoDB</span>
+            <span class="stack-pill">Git & GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">04 // Academic Foundation</span>
+        <h2 class="section-title">Education & <span>background.</span></h2>
+        <p class="section-desc">Combining analytical mathematical training with practical computer applications engineering.</p>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">Master of Computer Applications (MCA)</div>
+          <div class="edu-inst">St. Joseph’s College of Arts and Science (Autonomous), Trichy</div>
+          <div class="edu-meta">
+            <span>2023 – 2025</span>
+            <span>CGPA: 7.24</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Science in Mathematics</div>
+          <div class="edu-inst">St. Joseph’s College of Arts and Science (Autonomous), Trichy</div>
+          <div class="edu-meta">
+            <span>2020 – 2023</span>
+            <span>CGPA: 7.50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <span class="section-eyebrow">05 // Get In Touch</span>
+        <h2 class="contact-title">Let's build your next <span>mobile product.</span></h2>
+        <p class="contact-sub">
+          Looking for a dedicated Flutter engineer to architect a new app, scale an existing codebase, or handle iOS & Android store deployments? Let's connect.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:jeromsundar61@gmail.com" class="btn btn-primary">
+            <i data-lucide="mail"></i> jeromsundar61@gmail.com
+          </a>
+          <a href="tel:+917708298625" class="btn btn-secondary">
+            <i data-lucide="phone"></i> +91 7708298625
+          </a>
+          <a href="https://www.linkedin.com/in/jerom-sundar" target="_blank" class="btn btn-secondary">
+            <i data-lucide="linkedin"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <strong style="color: var(--text-primary);">Jeromsundar Y</strong> · Flutter & Mobile Developer · Tamil Nadu, India
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/jeromsundar" target="_blank" aria-label="GitHub"><i data-lucide="github"></i></a>
+        <a href="https://www.linkedin.com/in/jerom-sundar" target="_blank" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        <a href="mailto:jeromsundar61@gmail.com" aria-label="Email"><i data-lucide="mail"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Close modal">
+        <i data-lucide="x" style="width:18px;height:18px;"></i>
+      </button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    const searchInput = document.getElementById('projectSearch');
+    const resultsCount = document.getElementById('resultsCount');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function updateProjectsView() {
+      let visibleCount = 0;
+
+      projectCards.forEach(card => {
+        const categories = card.getAttribute('data-category') || '';
+        const textContent = card.textContent.toLowerCase();
+
+        const matchesCategory = activeCategory === 'all' || categories.includes(activeCategory);
+        const matchesSearch = !searchQuery || textContent.includes(searchQuery);
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      resultsCount.textContent = visibleCount === 21
+        ? 'Showing all 21 shipped project suites (23 applications)'
+        : `Showing ${visibleCount} matching project ${visibleCount === 1 ? 'suite' : 'suites'}`;
+
+      emptyState.classList.toggle('visible', visibleCount === 0);
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-filter');
+        updateProjectsView();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      updateProjectsView();
+    });
+
+    // Interactive Card Quick-View Modal
+    const modal = document.getElementById('projectModal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    projectCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const meta = card.querySelector('.project-meta').outerHTML;
+        const title = card.querySelector('.project-title').textContent;
+        const desc = card.querySelector('.project-desc').textContent;
+        const highlights = card.querySelector('.project-highlights').outerHTML;
+        const tags = card.querySelector('.project-tags').outerHTML;
+        const links = card.querySelector('.project-links').outerHTML;
+
+        modalBody.innerHTML = `
+          ${meta}
+          <h3 style="font-size:1.65rem;font-weight:700;margin-bottom:12px;color:var(--text-primary);">${title}</h3>
+          <p style="color:var(--text-secondary);font-size:0.98rem;margin-bottom:20px;line-height:1.65;">${desc}</p>
+          ${highlights}
+          ${tags}
+          ${links}
+        `;
+        lucide.createIcons();
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeProjectModal() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeProjectModal();
+    });
+  </script>
+</body>
 </html>
+
+
